@@ -1,0 +1,6 @@
+# Lets one user read memory slot information and nothing else.
+# Replace YOURUSER, check the path with `command -v dmidecode`, then install with:
+#   sudo install -m 0440 deploy/hwqa.sudoers /etc/sudoers.d/hwqa
+#   sudo visudo -c
+# The arguments are part of the rule, so other dmidecode options are not allowed.
+YOURUSER ALL=(root) NOPASSWD: /usr/sbin/dmidecode -t memory
